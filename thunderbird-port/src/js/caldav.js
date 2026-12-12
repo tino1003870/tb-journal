@@ -207,7 +207,7 @@ function parseCalDavReport(xmlText) {
 /**
  * Parse one iCalendar VCALENDAR containing a VJOURNAL.
  */
-function parseVJournal(calendarText) {
+export function parseVJournal(calendarText) {
 
     const lines =
         unfoldIcsLines(calendarText);
@@ -336,7 +336,7 @@ function parseVJournal(calendarText) {
 /**
  * RFC 5545 line unfolding.
  */
-function unfoldIcsLines(text) {
+export function unfoldIcsLines(text) {
 
     const normalized =
         text
@@ -369,11 +369,63 @@ function unfoldIcsLines(text) {
 /**
  * Decode common iCalendar escaping.
  */
-function unescapeIcs(value) {
+export function unescapeIcs(value) {
 
     return value
         .replace(/\\n/gi, "\n")
         .replace(/\\,/g, ",")
         .replace(/\\;/g, ";")
         .replace(/\\\\/g, "\\");
+}
+
+/**
+ * Folds a single iCalendar content line to a maximum of 75 octets (bytes) per line.
+ * @param {string} line - A single unfolded iCalendar content line (without trailing CRLF).
+ * @return {string} The folded line joined with CRLF + single space.
+ */
+function foldIcsLine(line) {
+  const encoder = new TextEncoder();
+  const MAX_BYTES = 75;
+  
+  // Fast path: if the whole string is <= 75 bytes, no folding needed
+  if (encoder.encode(line).length <= MAX_BYTES) {
+    return line;
+  }
+
+  const foldedLines = [];
+  let currentChunk = '';
+  let currentBytes = 0;
+
+  // Iterating with `for...of` safely iterates over full Unicode code points (including emojis)
+  for (const char of line) {
+    const charBytes = encoder.encode(char).length;
+
+    if (currentBytes + charBytes > MAX_BYTES) {
+      foldedLines.push(currentChunk);
+      // Subsequent folded lines start with a single space, which counts as 1 byte
+      currentChunk = ' ' + char;
+      currentBytes = 1 + charBytes;
+    } else {
+      currentChunk += char;
+      currentBytes += charBytes;
+    }
+  }
+
+  if (currentChunk.length > 0) {
+    foldedLines.push(currentChunk);
+  }
+
+  return foldedLines.join('\r\n');
+}
+
+/**
+ * Folds all lines of an iCalendar to a maximum of 75 octets (bytes) per line.
+ * @param {string} line - An iCalendar
+ * @return {string} The folded iCalendar
+ */
+export function foldIcsLines(ical) {
+	return ical
+		.split(/\r?\n/)
+		.map( foldIcsLine )
+		.join("\r\n")
 }
