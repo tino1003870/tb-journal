@@ -64,8 +64,15 @@ var tbJournalCalendar =
 
     getAPI(context) {
 
+      const t = (key, substitutions = []) => {
+        const msg =
+          context.extension?.localizeMessage?.(key, substitutions) ??
+          context.extension?.localeData?.localizeMessage?.(key, substitutions);
+        return msg || key;
+      };
+
       console.log(
-        "[TB-JOURNAL] Experiment getAPI()"
+        t("logExperimentGetApi")
       );
 
       return {
@@ -75,7 +82,7 @@ var tbJournalCalendar =
           async ping() {
 
             console.log(
-              "[TB-JOURNAL] ping()"
+              t("logExperimentPing")
             );
 
             return "PONG";
@@ -85,15 +92,14 @@ var tbJournalCalendar =
           async listCalendars() {
 
             console.log(
-              "[TB-JOURNAL] listCalendars()"
+              t("logExperimentListCalendars")
             );
 
             const calendars =
               cal.manager.getCalendars();
 
             console.log(
-              "[TB-JOURNAL] Kalender:",
-              calendars.length
+              t("logCalendarsCount", [String(calendars.length)])
             );
 
             return calendars.map(
@@ -122,7 +128,7 @@ var tbJournalCalendar =
           async createJournal(calendarId) {
 
             console.log(
-              "[TB-JOURNAL] createJournal()",
+              t("logExperimentCreateJournal"),
               calendarId
             );
 
@@ -137,8 +143,7 @@ var tbJournalCalendar =
 
             if (!calendar) {
               throw new Error(
-                "Kalender nicht gefunden: " +
-                calendarId
+                t("errorCalendarNotFound", [String(calendarId)])
               );
             }
 
@@ -158,19 +163,19 @@ PRODID:-//TB Journal//EN\r
 BEGIN:VJOURNAL\r
 UID:${uid}\r
 DTSTAMP:${now}\r
-SUMMARY:TB Journal TEST\r
-DESCRIPTION:Dieser Eintrag wurde von TB Journal als VJOURNAL-Test erzeugt.\r
+SUMMARY:${t("experimentTestJournalSummary")}\r
+DESCRIPTION:${t("experimentTestJournalDescription")}\r
 END:VJOURNAL\r
 END:VCALENDAR\r
 `;
 
             console.log(
-              "[TB-JOURNAL] VJOURNAL erzeugt:",
+              t("logVjournalCreated"),
               icalString
             );
 
             console.log(
-              "[TB-JOURNAL] Kalender:",
+              t("logCalendarLabel"),
               {
                 id: String(calendar.id),
                 name: String(calendar.name || ""),
@@ -188,7 +193,7 @@ END:VCALENDAR\r
           async listJournals(calendarId) {
 
             console.log(
-              "[TB-JOURNAL] listJournals()",
+              t("logExperimentListJournals"),
               calendarId
             );
 
@@ -204,8 +209,7 @@ END:VCALENDAR\r
             if (!calendar) {
 
               throw new Error(
-                "Kalender nicht gefunden: " +
-                calendarId
+                t("errorCalendarNotFound", [String(calendarId)])
               );
             }
 
@@ -220,14 +224,12 @@ END:VCALENDAR\r
 
 
             console.log(
-              "[TB-JOURNAL] Thunderbird liefert",
-              items.length,
-              "Objekte"
+              t("logThunderbirdReturnedItems", [String(items.length)])
             );
 
             /*
-             * Diagnose: Welche Daten liefert Thunderbird
-             * tatsächlich für die Calendar-Items?
+             * Diagnostics: What data does Thunderbird actually
+             * return for the calendar items?
              */
             for (const [index, item] of items.slice(0, 10).entries()) {
 
@@ -261,21 +263,21 @@ END:VCALENDAR\r
 
             for (const [index, item] of items.slice(0, 10).entries()) {
 
-              let componentType = "(nicht verfügbar)";
-              let icalString = "(nicht verfügbar)";
+              let componentType = t("logNotAvailable");
+              let icalString = t("logNotAvailable");
 
               try {
                 if (item.icalComponent) {
                   componentType =
                     item.icalComponent.componentType ||
-                    "(kein componentType)";
+                    t("logNoComponentType");
 
                   icalString =
                     item.icalComponent.icalString ||
-                    "(kein icalString)";
+                    t("logNoIcalString");
                 }
               } catch (e) {
-                componentType = "FEHLER: " + e.message;
+                componentType = t("errorGeneric", [e.message]);
               }
 
               console.log(
@@ -298,7 +300,7 @@ END:VCALENDAR\r
                   );
                 } catch (e) {
                   console.error(
-                    "[TB-JOURNAL] VJOURNAL CHECK ERROR",
+                    t("logVjournalCheckError"),
                     e
                   );
 
@@ -307,7 +309,7 @@ END:VCALENDAR\r
               });
 
             console.log(
-              "[TB-JOURNAL] VJOURNAL:",
+              t("logVjournalCount"),
               journals.length
             );
 
@@ -315,7 +317,7 @@ END:VCALENDAR\r
             for (const journal of journals) {
 
               console.log(
-                "[TB-JOURNAL] VJOURNAL:",
+                t("logVjournalEntry"),
                 journal.title
               );
 

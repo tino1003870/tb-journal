@@ -4,6 +4,9 @@ const DB_VERSION = 1;
 const JOURNALS_STORE = "journals";
 const SYNC_STORE = "syncQueue";
 
+const t = (key, substitutions) =>
+    browser.i18n.getMessage(key, substitutions) || key;
+
 function openDatabase() {
     return new Promise((resolve, reject) => {
         const request = indexedDB.open(DB_NAME, DB_VERSION);
@@ -44,7 +47,7 @@ export async function getAllJournals() {
 
 export async function saveJournal(journal) {
     if (!journal?.uid) {
-        throw new Error("Lokales Journal benötigt eine UID.");
+        throw new Error(t("errorLocalJournalUidRequired"));
     }
 
     const db = await openDatabase();
@@ -72,7 +75,7 @@ export async function deleteJournal(uid) {
 
 export async function enqueueSync(operation, journal) {
     if (!journal?.uid) {
-        throw new Error("Sync-Eintrag benötigt eine Journal-UID.");
+        throw new Error(t("errorSyncEntryUidRequired"));
     }
 
     const db = await openDatabase();

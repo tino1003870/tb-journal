@@ -1,9 +1,14 @@
 /*
  * TB Journal - Suche, Sortierung und Ladeanzeige
+ * TB Journal - Search, Sorting, and Loading Indicator
  */
 
 (() => {
     "use strict";
+
+    /* Helper function to get localised text */
+    const t = (key, substitutions) =>
+        browser.i18n.getMessage(key, substitutions) || key;
 
     const log = (...args) =>
         console.log("[TB-JOURNAL-UI]", ...args);
@@ -24,19 +29,14 @@
             return [];
         }
 
-        return Array.from(list.children).filter(element => {
-            const text = element.textContent || "";
-
-            return (
-                text.includes("UID:") &&
-                text.includes("Datum:")
-            );
-        });
+        return Array.from(list.children).filter(element =>
+            element.classList.contains("journal-entry")
+        );
     }
 
     function getDateFromEntry(element) {
-        const text = element.textContent || "";
-        const match = text.match(/Datum:\s*(\d{4})[-.]?(\d{2})[-.]?(\d{2})/);
+        const rawDate = element.dataset.date || "";
+        const match = rawDate.match(/(\d{4})[-.]?(\d{2})[-.]?(\d{2})/);
 
         if (!match) {
             return 0;
@@ -49,12 +49,13 @@
 
     function getSearchText(element) {
         return (element.textContent || "")
-            .toLocaleLowerCase("de-DE");
+            .toLocaleLowerCase(browser.i18n.getUILanguage());
     }
 
     /*
      * ------------------------------------------------------------
      * Ladeanzeige
+     * Loading Indicator
      * ------------------------------------------------------------
      */
 
@@ -70,12 +71,7 @@
         }
 
         status.textContent = text;
-
-        if (loading) {
-            status.style.color = "#555";
-        } else {
-            status.style.color = "#666";
-        }
+        status.style.color = loading ? "#555" : "#666";
     }
 
     function createLoadingStatus() {
@@ -98,12 +94,21 @@
 
         list.parentNode.insertBefore(status, list);
 
-        setLoadingStatus("Noch keine Journale geladen.");
+        setLoadingStatus(t("noJournalsLoaded"));
+    }
+
+    function updateLoadedCountStatus(count) {
+        const key = count === 1
+            ? "journalsLoadedOne"
+            : "journalsLoadedMany";
+
+        setLoadingStatus(t(key, [String(count)]));
     }
 
     /*
      * ------------------------------------------------------------
      * Suche
+     * Search
      * ------------------------------------------------------------
      */
 
@@ -112,7 +117,7 @@
 
         const query = searchText
             .trim()
-            .toLocaleLowerCase("de-DE");
+            .toLocaleLowerCase(browser.i18n.getUILanguage());
 
         entries.forEach(entry => {
             const visible =
@@ -126,6 +131,7 @@
     /*
      * ------------------------------------------------------------
      * Sortierung
+     * Sorting
      * ------------------------------------------------------------
      */
 
@@ -164,6 +170,9 @@
          *
          * Das ist wichtig, damit der MutationObserver keine
          * Endlosschleife erzeugt.
+         *
+         * Only modify the DOM if the order actually needs to change.
+         * This prevents the MutationObserver from entering an infinite loop.
          */
         let changed = false;
 
@@ -187,10 +196,9 @@
         applyFilter();
 
         log(
-            "Sortierung:",
-            currentSort === "asc"
-                ? "aufsteigend"
-                : "absteigend"
+            t("logUiSortOrder",
+                [t(currentSort === "asc" ? "logSortAsc" : "logSortDesc")]
+            )
         );
     }
 
@@ -209,6 +217,7 @@
     /*
      * ------------------------------------------------------------
      * Such- und Sortierleiste
+     * Search and Sort Controls
      * ------------------------------------------------------------
      */
 
@@ -235,13 +244,14 @@
 
         /*
          * Suche
+         * Search
          */
 
         const search = document.createElement("input");
 
         search.id = "journalSearch";
         search.type = "search";
-        search.placeholder = "Journale suchen ...";
+        search.placeholder = t("searchJournalsPlaceholder");
         search.autocomplete = "off";
 
         search.style.flex = "1";
@@ -256,13 +266,14 @@
 
         /*
          * Aufsteigend
+         * Ascending
          */
 
         const asc = document.createElement("button");
 
         asc.id = "journalSortAsc";
         asc.type = "button";
-        asc.textContent = "Datum ↑";
+        asc.textContent = t("sortDateAscBtn");
 
         asc.addEventListener("click", () => {
             currentSort = "asc";
@@ -272,13 +283,14 @@
 
         /*
          * Absteigend
+         * Descending
          */
 
         const desc = document.createElement("button");
 
         desc.id = "journalSortDesc";
         desc.type = "button";
-        desc.textContent = "Datum ↓";
+        desc.textContent = t("sortDateDescBtn");
 
         desc.addEventListener("click", () => {
             currentSort = "desc";
@@ -292,18 +304,20 @@
 
         /*
          * Controls vor die Journale setzen.
+         * Place controls above the journal list.
          */
 
         list.parentNode.insertBefore(controls, list);
 
         updateSortButtons();
 
-        log("Such- und Sortiersteuerung erzeugt.");
+        log(t("logControlsCreated"));
     }
 
     /*
      * ------------------------------------------------------------
      * Beobachtung der Journal-Liste
+     * Observe Journal List
      * ------------------------------------------------------------
      */
 
@@ -323,6 +337,8 @@
             /*
              * Nicht sofort mehrfach sortieren.
              * Erst warten, bis journal.js mit dem Rendern fertig ist.
+             * Do not sort immediately multiple times.
+             * Wait until journal.js finishes rendering.
              */
             clearTimeout(startObserver.timer);
 
@@ -331,12 +347,7 @@
                 const entries = getJournalEntries();
 
                 if (entries.length > 0) {
-
-                    setLoadingStatus(
-                        `${entries.length} Journal${
-                            entries.length === 1 ? "" : "e"
-                        } geladen.`
-                    );
+                    updateLoadedCountStatus(entries.length);
 
                     applySort();
                     updateSortButtons();
@@ -349,28 +360,25 @@
         /*
          * Nur direkte Kinder beobachten.
          * KEIN subtree:true!
+         * Observe direct children only.
+         * NO subtree:true!
          */
         observer.observe(list, {
             childList: true
         });
 
-        log("Journal-Observer aktiviert.");
+        log(t("logObserverActivated"));
     }
 
     /*
      * ------------------------------------------------------------
      * Klick auf "Alle Journale laden"
+     * Connect "Load All Journals" Button
      * ------------------------------------------------------------
      */
 
     function connectLoadButton() {
-        const buttons = Array.from(
-            document.querySelectorAll("button")
-        );
-
-        const button = buttons.find(
-            b => b.textContent.trim() === "Alle Journale laden"
-        );
+        const button = document.getElementById("loadVJournalsButton");
 
         if (!button) {
             return;
@@ -383,15 +391,16 @@
         button.dataset.tbJournalUiConnected = "1";
 
         button.addEventListener("click", () => {
-            setLoadingStatus("Journale werden geladen …", true);
+            setLoadingStatus(t("loadingJournalsStatus"), true);
         });
 
-        log("Ladeanzeige mit 'Alle Journale laden' verbunden.");
+        log(t("logLoadButtonConnected"));
     }
 
     /*
      * ------------------------------------------------------------
      * Initialisierung
+     * Initialization
      * ------------------------------------------------------------
      */
 
@@ -399,7 +408,7 @@
         const list = getJournalList();
 
         if (!list) {
-            log("journalList noch nicht vorhanden.");
+            log(t("logJournalListUnavailable"));
             return;
         }
 
@@ -411,16 +420,11 @@
         const entries = getJournalEntries();
 
         if (entries.length > 0) {
-            setLoadingStatus(
-                `${entries.length} Journal${
-                    entries.length === 1 ? "" : "e"
-                } geladen.`
-            );
-
+            updateLoadedCountStatus(entries.length);
             applySort();
         }
 
-        log("TB Journal UI aktiviert.");
+        log(t("logUiActivated"));
     }
 
     if (document.readyState === "loading") {

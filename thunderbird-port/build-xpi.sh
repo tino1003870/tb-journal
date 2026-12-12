@@ -14,8 +14,10 @@ zip -r "$OUTPUT" \
     journal.css \
     journal.js \
     journal-ui.js \
+    i18n.js \
     src \
-    experiments
+    experiments \
+    _locales
 
 echo
 echo "Addon gebaut: $OUTPUT"
