@@ -1,0 +1,618 @@
+{
+    "extensionDescription": {
+        "message": "VJOURNAL-Verwaltung auf Basis der Thunderbird-Kalender.",
+        "description": "Extension description in manifest.json"
+    },
+    "openJournalTitle": {
+        "message": "TB Journal öffnen",
+        "description": "Tooltip for browser action button and command description"
+    },
+
+    "backgroundStarted": {
+        "message": "[TB-JOURNAL] gestartet",
+        "description": "Console log message when background script starts"
+    },
+
+    "errorLocalJournalUidRequired": {
+        "message": "Lokales Journal benötigt eine UID.",
+        "description": "Error thrown when attempting to save a local journal without a UID"
+    },
+    "errorSyncEntryUidRequired": {
+        "message": "Sync-Eintrag benötigt eine Journal-UID.",
+        "description": "Error thrown when attempting to queue a sync entry without a journal UID"
+    },
+
+    "errorCalendarNotFound": {
+        "message": "Kalender nicht gefunden: $CALENDAR_ID$",
+        "description": "Error thrown when a calendar ID cannot be found",
+        "placeholders": {
+            "calendar_id": {
+                "content": "$1",
+                "example": "cal-123"
+            }
+        }
+    },
+    "experimentTestJournalSummary": {
+        "message": "TB Journal TEST",
+        "description": "Summary for test VJOURNAL created via experiment API"
+    },
+    "experimentTestJournalDescription": {
+        "message": "Dieser Eintrag wurde von TB Journal als VJOURNAL-Test erzeugt.",
+        "description": "Description for test VJOURNAL created via experiment API"
+    },
+
+    "appTitle": {
+        "message": "TB Journal",
+        "description": "Application title"
+    },
+    "appSubtitle": {
+        "message": "CalDAV VJOURNAL",
+        "description": "Application subtitle"
+    },
+    "connectionHeading": {
+        "message": "CalDAV-Verbindung",
+        "description": "Heading for the CalDAV connection section"
+    },
+    "caldavUrlLabel": {
+        "message": "CalDAV-URL",
+        "description": "Label for CalDAV URL input"
+    },
+    "usernameLabel": {
+        "message": "Benutzername",
+        "description": "Label for username input"
+    },
+    "passwordLabel": {
+        "message": "Passwort",
+        "description": "Label for password input"
+    },
+    "connectionGroupTitle": {
+        "message": "Verbindung",
+        "description": "Title for connection action buttons group"
+    },
+    "testConnectionBtn": {
+        "message": "Verbindung testen",
+        "description": "Button to test CalDAV connection"
+    },
+    "loadAllJournalsBtn": {
+        "message": "Alle Journale laden",
+        "description": "Button to load all journals from server"
+    },
+    "syncServerToLocalBtn": {
+        "message": "Server → Lokal",
+        "description": "Button to sync journals from server to local storage"
+    },
+    "syncLocalToServerBtn": {
+        "message": "Lokal → Server",
+        "description": "Button to sync journals from local storage to server"
+    },
+    "settingsGroupTitle": {
+        "message": "Einstellungen",
+        "description": "Title for settings action buttons group"
+    },
+    "loadSettingsBtn": {
+        "message": "Einstellungen laden",
+        "description": "Button to load saved settings"
+    },
+    "saveSettingsBtn": {
+        "message": "Einstellungen speichern",
+        "description": "Button to save current settings"
+    },
+    "newJournalBtn": {
+        "message": "Neues Journal",
+        "description": "Button to open the new journal editor"
+    },
+    "newJournalHeading": {
+        "message": "Neues Journal",
+        "description": "Heading when creating a new journal"
+    },
+    "editJournalHeading": {
+        "message": "Journal bearbeiten",
+        "description": "Heading when editing an existing journal"
+    },
+    "journalTitleLabel": {
+        "message": "Titel",
+        "description": "Label for journal title input"
+    },
+    "journalTitlePlaceholder": {
+        "message": "Titel des Journals",
+        "description": "Placeholder for journal title input"
+    },
+    "journalDateLabel": {
+        "message": "Datum",
+        "description": "Label for journal date input"
+    },
+    "journalDescriptionLabel": {
+        "message": "Beschreibung",
+        "description": "Label for journal description textarea"
+    },
+    "journalDescriptionPlaceholder": {
+        "message": "Beschreibung",
+        "description": "Placeholder for journal description textarea"
+    },
+    "saveBtn": {
+        "message": "Speichern",
+        "description": "Save button label"
+    },
+    "cancelBtn": {
+        "message": "Abbrechen",
+        "description": "Cancel button label"
+    },
+    "editBtn": {
+        "message": "Bearbeiten",
+        "description": "Edit button label on a journal card"
+    },
+    "noJournalsLoaded": {
+        "message": "Noch keine Journale geladen.",
+        "description": "Status message before journals are loaded"
+    },
+    "syncStatusSynced": {
+        "message": "🟢 Lokal + Server",
+        "description": "Sync status when local and server match"
+    },
+    "syncStatusLocal": {
+        "message": "🔵 Nur lokal",
+        "description": "Sync status when journal exists only locally"
+    },
+    "syncStatusDirty": {
+        "message": "🟠 Lokal geändert",
+        "description": "Sync status when local changes are unsynced"
+    },
+    "syncStatusServer": {
+        "message": "⚪ Nur Server",
+        "description": "Sync status when journal exists only on server"
+    },
+    "errorEnterCaldavUrl": {
+        "message": "Bitte eine CalDAV-URL eingeben.",
+        "description": "Validation error when CalDAV URL is empty"
+    },
+    "testJournalSummary": {
+        "message": "TB Journal Test",
+        "description": "Summary for test VJOURNAL entry"
+    },
+    "testJournalDescription": {
+        "message": "Testeintrag für VJOURNAL über CalDAV",
+        "description": "Description for test VJOURNAL entry"
+    },
+    "noResponseBody": {
+        "message": "(keine Antwort)",
+        "description": "Shown when HTTP response body is empty"
+    },
+    "errorGeneric": {
+        "message": "Fehler: $MESSAGE$",
+        "description": "Generic error message",
+        "placeholders": {
+            "message": {
+                "content": "$1",
+                "example": "NetworkError"
+            }
+        }
+    },
+    "noSubject": {
+        "message": "(ohne Betreff)",
+        "description": "Fallback title when a journal has no summary"
+    },
+    "journalDateValue": {
+        "message": "Datum: $DATE$",
+        "description": "Displays the journal date",
+        "placeholders": {
+            "date": {
+                "content": "$1",
+                "example": "2026-10-03"
+            }
+        }
+    },
+    "noDate": {
+        "message": "Kein Datum",
+        "description": "Shown when a journal has no date"
+    },
+    "journalUidValue": {
+        "message": "UID: $UID$",
+        "description": "Displays the journal UID",
+        "placeholders": {
+            "uid": {
+                "content": "$1",
+                "example": "tb-journal-test-001"
+            }
+        }
+    },
+    "noUid": {
+        "message": "(keine UID)",
+        "description": "Fallback when a journal has no UID"
+    },
+    "errorPropfindFailed": {
+        "message": "PROPFIND fehlgeschlagen: HTTP $STATUS$",
+        "description": "Error when PROPFIND request fails",
+        "placeholders": {
+            "status": {
+                "content": "$1",
+                "example": "401"
+            }
+        }
+    },
+    "noVjournalsFound": {
+        "message": "Keine VJOURNAL-Einträge gefunden.",
+        "description": "Message when server returns zero VJOURNAL entries"
+    },
+    "vjournalsLoadedCount": {
+        "message": "$COUNT$ VJOURNAL-Einträge geladen.",
+        "description": "Status message after loading VJOURNAL entries",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "5"
+            }
+        }
+    },
+    "syncingServerToLocal": {
+        "message": "Sync läuft: Server → Lokal ...",
+        "description": "Status message while syncing from server to local"
+    },
+    "syncServerToLocalDone": {
+        "message": "Sync fertig. $COUNT$ Journale vom Server lokal gespeichert.",
+        "description": "Status message after server-to-local sync completes",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "12"
+            }
+        }
+    },
+    "syncingLocalToServer": {
+        "message": "Sync läuft: Lokal → Server ...",
+        "description": "Status message while syncing from local to server"
+    },
+    "syncLocalToServerDone": {
+        "message": "Sync fertig. $COUNT$ lokale Journale zum Server übertragen.",
+        "description": "Status message after local-to-server sync completes",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "4"
+            }
+        }
+    },
+    "errorPutFailed": {
+        "message": "PUT $URL$ fehlgeschlagen: HTTP $STATUS$",
+        "description": "Error when PUT request fails",
+        "placeholders": {
+            "url": {
+                "content": "$1",
+                "example": "https://example.com"
+            },
+            "status": {
+                "content": "$2",
+                "example": "403"
+            }
+        }
+    },
+    "errorSync": {
+        "message": "Sync-Fehler: $MESSAGE$",
+        "description": "Error message during synchronization",
+        "placeholders": {
+            "message": {
+                "content": "$1",
+                "example": "Connection refused"
+            }
+        }
+    },
+    "alertEnterTitle": {
+        "message": "Bitte einen Titel eingeben.",
+        "description": "Alert when saving a journal without a title"
+    },
+    "alertEnterDate": {
+        "message": "Bitte ein Datum eingeben.",
+        "description": "Alert when saving a journal without a date"
+    },
+    "journalSaved": {
+        "message": "Journal gespeichert.",
+        "description": "Status message after updating an existing journal"
+    },
+    "journalCreated": {
+        "message": "Journal angelegt.",
+        "description": "Status message after creating a new journal"
+    },
+    "settingsSaved": {
+        "message": "Einstellungen gespeichert.",
+        "description": "Status message after saving settings"
+    },
+    "noSavedSettingsFound": {
+        "message": "Keine gespeicherten Einstellungen gefunden.",
+        "description": "Status message when no settings exist in storage"
+    },
+    "settingsLoaded": {
+        "message": "Einstellungen geladen.",
+        "description": "Status message after loading settings"
+    },
+    "errorLoadingSettings": {
+        "message": "Fehler beim Laden der Einstellungen.",
+        "description": "Error message when parsing saved settings fails"
+    },
+    "testingConnection": {
+        "message": "Verbindung wird getestet ...",
+        "description": "Status message while testing CalDAV connection"
+    },
+    "searchJournalsPlaceholder": {
+        "message": "Journale suchen ...",
+        "description": "Placeholder for journal search input"
+    },
+    "sortDateAscBtn": {
+        "message": "Datum ↑",
+        "description": "Button to sort journals by date ascending"
+    },
+    "sortDateDescBtn": {
+        "message": "Datum ↓",
+        "description": "Button to sort journals by date descending"
+    },
+    "journalsLoadedOne": {
+        "message": "$COUNT$ Journal geladen.",
+        "description": "Status message when 1 journal is displayed",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "1"
+            }
+        }
+    },
+    "journalsLoadedMany": {
+        "message": "$COUNT$ Journale geladen.",
+        "description": "Status message when multiple journals are displayed",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "5"
+            }
+        }
+    },
+    "loadingJournalsStatus": {
+        "message": "Journale werden geladen …",
+        "description": "Status message while journals are being fetched"
+    },
+
+    "logSettingsSaved": {
+        "message": "Einstellungen gespeichert.",
+        "description": "Console log when settings are saved"
+    },
+    "logSettingsLoaded": {
+        "message": "Einstellungen geladen.",
+        "description": "Console log when settings are loaded"
+    },
+    "logAppLoaded": {
+        "message": "TB Journal geladen.",
+        "description": "Console log when journal.js finishes loading"
+    },
+    "logSortAsc": {
+        "message": "aufsteigend",
+        "description": "Sort direction ascending"
+    },
+    "logSortDesc": {
+        "message": "absteigend",
+        "description": "Sort direction descending"
+    },
+    "logSortOrder": {
+        "message": "[TB-JOURNAL] Sortierung: $ORDER$",
+        "description": "Console log when sort order changes",
+        "placeholders": {
+            "order": {
+                "content": "$1",
+                "example": "aufsteigend"
+            }
+        }
+    },
+    "logUiSortOrder": {
+        "message": "Sortierung: $ORDER$",
+        "description": "UI console log when sort order changes",
+        "placeholders": {
+            "order": {
+                "content": "$1",
+                "example": "absteigend"
+            }
+        }
+    },
+    "logControlsCreated": {
+        "message": "Such- und Sortierleiste erstellt.",
+        "description": "Console log when UI controls are created"
+    },
+    "logObserverActivated": {
+        "message": "Journal-Observer aktiviert.",
+        "description": "Console log when MutationObserver starts"
+    },
+    "logLoadButtonConnected": {
+        "message": "Ladeanzeige mit loadVJournalsButton verbunden.",
+        "description": "Console log when loading indicator listener is attached"
+    },
+    "logJournalListUnavailable": {
+        "message": "journalList noch nicht vorhanden.",
+        "description": "Console log when journalList element is not in DOM yet"
+    },
+    "logUiActivated": {
+        "message": "TB Journal UI aktiviert.",
+        "description": "Console log when journal-ui.js finishes initializing"
+    },
+
+    "logCreateVjournal": {
+        "message": "=== VJOURNAL ERSTELLEN ===",
+        "description": "Console debug header when creating a VJOURNAL"
+    },
+    "logUpdateVjournal": {
+        "message": "=== VJOURNAL AKTUALISIEREN ===",
+        "description": "Console debug header when updating a VJOURNAL"
+    },
+    "logVjournalPutResult": {
+        "message": "VJOURNAL PUT-Ergebnis:",
+        "description": "Console debug prefix for VJOURNAL PUT response"
+    },
+    "logVjournalPutError": {
+        "message": "[TB-JOURNAL] VJOURNAL PUT-FEHLER",
+        "description": "Console error prefix when VJOURNAL PUT fails"
+    },
+    "logFetchVjournal": {
+        "message": "=== VJOURNAL ABRUFEN ===",
+        "description": "Console debug header when fetching a single VJOURNAL"
+    },
+    "logVjournalGetResult": {
+        "message": "VJOURNAL GET-Ergebnis:",
+        "description": "Console debug prefix for VJOURNAL GET response"
+    },
+    "logVjournalContent": {
+        "message": "VJOURNAL-Inhalt:",
+        "description": "Console debug prefix for raw VJOURNAL body"
+    },
+    "logParsedVjournal": {
+        "message": "Geparstes VJOURNAL:",
+        "description": "Console debug prefix for parsed VJOURNAL object"
+    },
+    "logVjournalGetError": {
+        "message": "[TB-JOURNAL] VJOURNAL GET-FEHLER",
+        "description": "Console error prefix when VJOURNAL GET fails"
+    },
+    "logLoadAllVjournals": {
+        "message": "=== ALLE VJOURNALS LADEN ===",
+        "description": "Console debug header when loading all VJOURNALs"
+    },
+    "logPropfindResult": {
+        "message": "PROPFIND-Ergebnis:",
+        "description": "Console debug prefix for PROPFIND response"
+    },
+    "logIcsResources": {
+        "message": "ICS-Ressourcen:",
+        "description": "Console debug prefix listing discovered .ics URLs"
+    },
+    "logVjournalFound": {
+        "message": "VJOURNAL gefunden:",
+        "description": "Console debug prefix when a valid VJOURNAL is parsed"
+    },
+    "logErrorReadingResource": {
+        "message": "[TB-JOURNAL] Fehler beim Lesen der Ressource:",
+        "description": "Console error prefix when fetching an .ics resource fails"
+    },
+    "logTotalVjournals": {
+        "message": "=== GESAMTE VJOURNALS ===",
+        "description": "Console debug summary header for loaded VJOURNALs"
+    },
+    "logListVjournalError": {
+        "message": "[TB-JOURNAL] FEHLER BEIM AUFLISTEN DER VJOURNALS",
+        "description": "Console error prefix when listing VJOURNALs fails"
+    },
+    "logSyncServerToLocalStart": {
+        "message": "=== SYNC SERVER -> LOKAL START ===",
+        "description": "Console debug header at start of server-to-local sync"
+    },
+    "logSyncServerToLocalDone": {
+        "message": "=== SYNC SERVER -> LOKAL FERTIG ===",
+        "description": "Console debug header at end of server-to-local sync"
+    },
+    "logSyncServerToLocalError": {
+        "message": "[TB-JOURNAL] SYNC SERVER -> LOKAL FEHLER",
+        "description": "Console error prefix when server-to-local sync fails"
+    },
+    "logSyncLocalToServerStart": {
+        "message": "=== SYNC LOKAL -> SERVER START ===",
+        "description": "Console debug header at start of local-to-server sync"
+    },
+    "logSyncLocalToServerDone": {
+        "message": "=== SYNC LOKAL -> SERVER FERTIG ===",
+        "description": "Console debug header at end of local-to-server sync"
+    },
+    "logSyncLocalToServerError": {
+        "message": "[TB-JOURNAL] SYNC LOKAL -> SERVER FEHLER",
+        "description": "Console error prefix when local-to-server sync fails"
+    },
+    "logVjournalSaveError": {
+        "message": "[TB-JOURNAL] VJOURNAL SPEICHERFEHLER",
+        "description": "Console error prefix when saving a VJOURNAL fails"
+    },
+    "logSettingsError": {
+        "message": "[TB-JOURNAL] EINSTELLUNGSFEHLER",
+        "description": "Console error prefix when loading settings fails"
+    },
+    "logTestCaldavConnection": {
+        "message": "=== CALDAV-VERBINDUNG TESTEN ===",
+        "description": "Console debug header when testing CalDAV connection"
+    },
+    "logFullCaldavResponse": {
+        "message": "[TB-JOURNAL] VOLLSTÄNDIGE CALDAV-ANTWORT:",
+        "description": "Console debug prefix for raw CalDAV test response"
+    },
+    "logCaldavResult": {
+        "message": "CalDAV-Ergebnis:",
+        "description": "Console debug prefix for CalDAV test result object"
+    },
+    "logCaldavError": {
+        "message": "[TB-JOURNAL] CALDAV-FEHLER",
+        "description": "Console error prefix when CalDAV connection test fails"
+    },
+    "logExperimentGetApi": {
+        "message": "[TB-JOURNAL] Experiment getAPI()",
+        "description": "Console debug message when experiment getAPI initializes"
+    },
+    "logExperimentPing": {
+        "message": "[TB-JOURNAL] ping()",
+        "description": "Console debug message when experiment ping() is called"
+    },
+    "logExperimentListCalendars": {
+        "message": "[TB-JOURNAL] listCalendars()",
+        "description": "Console debug message when experiment listCalendars() is called"
+    },
+    "logExperimentCreateJournal": {
+        "message": "[TB-JOURNAL] createJournal()",
+        "description": "Console debug message when experiment createJournal() is called"
+    },
+    "logExperimentListJournals": {
+        "message": "[TB-JOURNAL] listJournals()",
+        "description": "Console debug message when experiment listJournals() is called"
+    },
+    "logVjournalCheckError": {
+        "message": "[TB-JOURNAL] VJOURNAL PRÜFFEHLER",
+        "description": "Console error prefix when checking item componentType fails"
+    },
+    "logVjournalCount": {
+        "message": "[TB-JOURNAL] VJOURNAL-Anzahl:",
+        "description": "Console debug prefix showing filtered VJOURNAL count"
+    },
+    "logVjournalEntry": {
+        "message": "[TB-JOURNAL] VJOURNAL-Eintrag:",
+        "description": "Console debug prefix showing a VJOURNAL entry title"
+    },
+
+    "logCalendarsCount": {
+        "message": "[TB-JOURNAL] Kalender: $COUNT$",
+        "description": "Console log showing number of calendars",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "3"
+            }
+        }
+    },
+    "logVjournalCreated": {
+        "message": "[TB-JOURNAL] VJOURNAL erzeugt:",
+        "description": "Console log prefix when a VJOURNAL is created"
+    },
+    "logCalendarLabel": {
+        "message": "[TB-JOURNAL] Kalender:",
+        "description": "Console log prefix for calendar details"
+    },
+    "logThunderbirdReturnedItems": {
+        "message": "[TB-JOURNAL] Thunderbird liefert $COUNT$ Objekte",
+        "description": "Console log showing number of items returned by Thunderbird",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "15"
+            }
+        }
+    },
+    "logNotAvailable": {
+        "message": "(nicht verfügbar)",
+        "description": "Diagnostic fallback when a property is unavailable"
+    },
+    "logNoComponentType": {
+        "message": "(kein componentType)",
+        "description": "Diagnostic fallback when componentType is missing"
+    },
+    "logNoIcalString": {
+        "message": "(kein icalString)",
+        "description": "Diagnostic fallback when icalString is missing"
+    }
+
+}

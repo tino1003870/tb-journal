@@ -8,12 +8,17 @@ import {
     getAllJournals,
     saveJournal as saveLocalJournal
 } from "./src/js/journal-store.js";
+
 const $ = id =>
     document.getElementById(id);
 
+/* Helpfunction to get localised text */
+const t = (key, substitutions) =>
+    browser.i18n.getMessage(key, substitutions) || key;
+
 
 /* ============================================================
-   Synchronisationsstatus
+   Synchronisation Status
    ============================================================ */
 
 function getSyncStatus(uid) {
@@ -69,25 +74,25 @@ function getSyncStatusInfo(uid) {
 
         case "synced":
             return {
-                text: "🟢 Lokal + Server",
+                text: t("syncStatusSynced"),
                 className: "sync-status sync-status-synced"
             };
 
         case "local":
             return {
-                text: "🔵 Nur lokal",
+                text: t("syncStatusLocal"),
                 className: "sync-status sync-status-local"
             };
 
         case "dirty":
             return {
-                text: "🟠 Lokal geändert",
+                text: t("syncStatusDirty"),
                 className: "sync-status sync-status-dirty"
             };
 
         default:
             return {
-                text: "⚪ Nur Server",
+                text: t("syncStatusServer"),
                 className: "sync-status sync-status-server"
             };
     }
@@ -117,7 +122,7 @@ async function createTestVJournal() {
     if (!baseUrl) {
 
         showResult(
-            "Bitte eine CalDAV-URL eingeben."
+            t("errorEnterCaldavUrl")
         );
 
         return;
@@ -133,14 +138,14 @@ PRODID:-//TB-JOURNAL//EN
 BEGIN:VJOURNAL
 UID:tb-journal-test-001
 DTSTAMP:20261003T070000Z
-SUMMARY:TB Journal Test
-DESCRIPTION:Testeintrag für VJOURNAL über CalDAV
+SUMMARY:${t("testJournalSummary")}
+DESCRIPTION:${t("testJournalDescription")}
 END:VJOURNAL
 END:VCALENDAR
 `;
 
     log(
-        "=== VJOURNAL ANLEGEN ==="
+        t("logCreateVjournal")
     );
 
     log(
@@ -170,7 +175,7 @@ END:VCALENDAR
             });
 
         log(
-            "VJOURNAL PUT Ergebnis:",
+            t("logVjournalPutResult"),
             result
         );
 
@@ -178,19 +183,19 @@ END:VCALENDAR
             [
                 `HTTP ${result.status} ${result.statusText}`,
                 "",
-                result.body || "(keine Antwort)"
+                result.body || t("noResponseBody")
             ].join("\n")
         );
 
     } catch (error) {
 
         console.error(
-            "[TB-JOURNAL] VJOURNAL PUT ERROR",
+            t("logVjournalPutError"),
             error
         );
 
         showResult(
-            `Fehler: ${error.message}`
+            t("errorGeneric", [error.message])
         );
     }
 }
@@ -274,7 +279,7 @@ function displayJournal(journal) {
         document.createElement("h3");
 
     title.textContent =
-        journal.summary || "(ohne Betreff)";
+        journal.summary || t("noSubject");
 
 
     const description =
@@ -283,21 +288,22 @@ function displayJournal(journal) {
     description.textContent =
         journal.description || "";
 
+    article.dataset.date = journal.dtstart;
 
     const date =
         document.createElement("p");
 
     date.textContent =
         journal.dtstart
-            ? `Datum: ${journal.dtstart}`
-            : "Kein Datum";
+            ? t("journalDateValue", [journal.dtstart])
+            : t("noDate");
 
 
     const uid =
         document.createElement("small");
 
     uid.textContent =
-        `UID: ${journal.uid || "(keine UID)"}`;
+        t("journalUidValue", [journal.uid || t("noUid")]);
 
 
     article.appendChild(title);
@@ -323,7 +329,7 @@ async function loadTestVJournal() {
     if (!baseUrl) {
 
         showResult(
-            "Bitte eine CalDAV-URL eingeben."
+            t("errorEnterCaldavUrl")
         );
 
         return;
@@ -334,7 +340,7 @@ async function loadTestVJournal() {
         "/tb-journal-test-001.ics";
 
     log(
-        "=== VJOURNAL ABRUFEN ==="
+        t("logFetchVjournal")
     );
 
     log(
@@ -357,12 +363,12 @@ async function loadTestVJournal() {
             });
 
         log(
-            "VJOURNAL GET Ergebnis:",
+            t("logVjournalGetResult"),
             result
         );
 
         log(
-            "VJOURNAL Inhalt:",
+            t("logVjournalContent"),
             result.body
         );
 
@@ -370,7 +376,7 @@ async function loadTestVJournal() {
             [
                 `HTTP ${result.status} ${result.statusText}`,
                 "",
-                result.body || "(keine Antwort)"
+                result.body || t("noResponseBody")
             ].join("\n")
         );
 
@@ -381,7 +387,7 @@ async function loadTestVJournal() {
                 parseVJournal(result.body);
 
             log(
-                "Geparstes VJOURNAL:",
+                t("logParsedVjournal"),
                 journal
             );
 
@@ -392,12 +398,12 @@ async function loadTestVJournal() {
     } catch (error) {
 
         console.error(
-            "[TB-JOURNAL] VJOURNAL GET ERROR",
+            t("logVjournalGetError"),
             error
         );
 
         showResult(
-            `Fehler: ${error.message}`
+            t("errorGeneric", [error.message])
         );
     }
 }
@@ -419,14 +425,14 @@ async function listVJournals() {
     if (!baseUrl) {
 
         showResult(
-            "Bitte eine CalDAV-URL eingeben."
+            t("errorEnterCaldavUrl")
         );
 
         return [];
     }
 
     log(
-        "=== ALLE VJOURNALS LADEN ==="
+        t("logLoadAllVjournals")
     );
 
     try {
@@ -444,14 +450,14 @@ async function listVJournals() {
             });
 
         log(
-            "PROPFIND Ergebnis:",
+            t("logPropfindResult"),
             result
         );
 
         if (!result.ok) {
 
             throw new Error(
-                `PROPFIND fehlgeschlagen: HTTP ${result.status}`
+                t("errorPropfindFailed", [String(result.status)])
             );
         }
 
@@ -480,14 +486,11 @@ async function listVJournals() {
                     href =>
                         href.endsWith(".ics")
                 );
-
         log(
-            "ICS-Ressourcen:",
+            t("logIcsResources"),
             hrefs
         );
-
         const journals = [];
-
         for (const href of hrefs) {
 
             const url =
@@ -496,7 +499,7 @@ async function listVJournals() {
                     baseUrl
                 ).href;
 
-            try {
+        try {
 
                 const item =
                     await executeCalDavRequest({
@@ -541,14 +544,14 @@ async function listVJournals() {
                 );
 
                 log(
-                    "VJOURNAL gefunden:",
+                    t("logVjournalFound"),
                     journal
                 );
 
             } catch (error) {
 
                 console.error(
-                    "[TB-JOURNAL] Fehler beim Lesen:",
+                    t("logErrorReadingResource"),
                     url,
                     error
                 );
@@ -556,7 +559,7 @@ async function listVJournals() {
         }
 
         log(
-            "=== VJOURNALS GESAMT ===",
+            t("logTotalVjournals"),
             journals
         );
 
@@ -565,12 +568,12 @@ async function listVJournals() {
     } catch (error) {
 
         console.error(
-            "[TB-JOURNAL] LIST VJOURNAL ERROR",
+            t("logListVjournalError"),
             error
         );
 
         showResult(
-            `Fehler: ${error.message}`
+            t("errorGeneric", [error.message])
         );
 
         return [];
@@ -606,9 +609,9 @@ function displayJournals(journals) {
 
     if (!journals.length) {
 
-        container.innerHTML =
-            "<p>Keine VJOURNAL-Einträge gefunden.</p>";
-
+        const emptyMsg = document.createElement("p");
+        emptyMsg.textContent = t("noVjournalsFound");
+        container.appendChild(emptyMsg);
         return;
     }
 
@@ -641,7 +644,7 @@ function displayJournals(journals) {
 
             title.textContent =
                 journal.summary ||
-                "(ohne Betreff)";
+                t("noSubject");
 
 
             const description =
@@ -657,15 +660,16 @@ function displayJournals(journals) {
 
             date.textContent =
                 journal.dtstart
-                    ? `Datum: ${journal.dtstart}`
-                    : "Kein Datum";
+                 ? t("journalDateValue", [journal.dtstart])
+                 : t("noDate");
 
+            article.dataset.date = journal.dtstart;
 
             const uid =
                 document.createElement("small");
 
             uid.textContent =
-                `UID: ${journal.uid || "(keine UID)"}`;
+                t("journalUidValue", [journal.uid || t("noUid")]);
 
 
             const actions =
@@ -682,7 +686,7 @@ function displayJournals(journals) {
                 "button";
 
             editButton.textContent =
-                "Bearbeiten";
+                t("editBtn");
 
 
             editButton.addEventListener(
@@ -721,14 +725,14 @@ async function loadVJournals() {
     );
 
     showResult(
-        `${journals.length} VJOURNAL-Einträge geladen.`
+        t("vjournalsLoadedCount", [String(journals.length)])
     );
 }
 
 
 /*
  * ------------------------------------------------------------
- * Manuelle Synchronisation
+ * Manual Synchronisation
  * ------------------------------------------------------------
  */
 
@@ -761,15 +765,14 @@ async function syncServerToLocal() {
         $("caldavPassword").value;
 
     if (!baseUrl) {
-        showResult("Bitte eine CalDAV-URL eingeben.");
+        showResult(t("errorEnterCaldavUrl"));
         return;
     }
 
     setSyncButtonsDisabled(true);
-    showResult("Sync läuft: Server → Lokal ...");
+    showResult(t("syncingServerToLocal"));
 
-    log("=== SYNC SERVER → LOKAL START ===");
-
+    log(t("logSyncServerToLocalStart"));
     try {
 
         const journals =
@@ -788,23 +791,22 @@ async function syncServerToLocal() {
         displayJournals(journals);
 
         showResult(
-            `Sync fertig. ${journals.length} Journale vom Server lokal gespeichert.`
-        );
+            t("syncServerToLocalDone", [String(journals.length)]));
 
         log(
-            "=== SYNC SERVER → LOKAL FERTIG ===",
+            t("logSyncServerToLocalDone"),
             journals.length
         );
 
     } catch (error) {
 
         console.error(
-            "[TB-JOURNAL] SYNC SERVER → LOKAL ERROR",
+            t("logSyncServerToLocalError"),
             error
         );
 
         showResult(
-            `Sync-Fehler: ${error.message}`
+            t("errorSync", [error.message])
         );
 
     } finally {
@@ -826,14 +828,14 @@ async function syncLocalToServer() {
         $("caldavPassword").value;
 
     if (!baseUrl) {
-        showResult("Bitte eine CalDAV-URL eingeben.");
+        showResult(t("errorEnterCaldavUrl"));
         return;
     }
 
     setSyncButtonsDisabled(true);
-    showResult("Sync läuft: Lokal → Server ...");
+    showResult(t("syncingLocalToServer"));
 
-    log("=== SYNC LOKAL → SERVER START ===");
+    log(t("logSyncLocalToServerStart"));
 
     try {
 
@@ -912,7 +914,7 @@ END:VCALENDAR
             if (!result.ok) {
 
                 throw new Error(
-                    `PUT ${url} fehlgeschlagen: HTTP ${result.status}`
+                    t("errorPutFailed", [url, String(result.status)])
                 );
             }
 
@@ -925,23 +927,23 @@ END:VCALENDAR
         }
 
         showResult(
-            `Sync fertig. ${count} lokale Journale zum Server übertragen.`
+            t("syncLocalToServerDone", [String(count)])
         );
 
         log(
-            "=== SYNC LOKAL → SERVER FERTIG ===",
+            t("logSyncLocalToServerDone"),
             count
         );
 
     } catch (error) {
 
         console.error(
-            "[TB-JOURNAL] SYNC LOKAL → SERVER ERROR",
+            t("logSyncLocalToServerError"),
             error
         );
 
         showResult(
-            `Sync-Fehler: ${error.message}`
+            t("errorSync", [error.message])
         );
 
     } finally {
@@ -979,7 +981,7 @@ function openJournalEditor(journal = null) {
     if (journal) {
 
         heading.textContent =
-            "Journal bearbeiten";
+            t("editJournalHeading");
 
         title.value =
             journal.summary || "";
@@ -993,7 +995,7 @@ function openJournalEditor(journal = null) {
     } else {
 
         heading.textContent =
-            "Neues Journal";
+            t("newJournalHeading");
 
         title.value =
             "";
@@ -1130,7 +1132,7 @@ async function saveJournal() {
     if (!title) {
 
         alert(
-            "Bitte einen Titel eingeben."
+            t("alertEnterTitle")
         );
 
         $("journalTitle").focus();
@@ -1141,7 +1143,7 @@ async function saveJournal() {
     if (!date) {
 
         alert(
-            "Bitte ein Datum eingeben."
+            t("alertEnterDate")
         );
 
         $("journalDate").focus();
@@ -1153,7 +1155,7 @@ async function saveJournal() {
     if (!baseUrl) {
 
         showResult(
-            "Bitte eine CalDAV-URL eingeben."
+            t("errorEnterCaldavUrl")
         );
 
         return;
@@ -1195,9 +1197,10 @@ async function saveJournal() {
 
 
     log(
-        editingJournal
-            ? "=== VJOURNAL ÄNDERN ==="
-            : "=== VJOURNAL ANLEGEN ==="
+        t(editingJournal
+            ? "logUpdateVjournal"
+            : "logCreateVjournal"
+        )
     );
 
     log(
@@ -1229,7 +1232,7 @@ async function saveJournal() {
 
 
         log(
-            "VJOURNAL PUT Ergebnis:",
+            t("logVjournalPutResult"),
             result
         );
 
@@ -1246,8 +1249,8 @@ async function saveJournal() {
 
         showResult(
             editingJournal
-                ? "Journal gespeichert."
-                : "Journal angelegt."
+                ? t("journalSaved")
+                : t("journalCreated")
         );
 
 
@@ -1257,12 +1260,12 @@ async function saveJournal() {
     } catch (error) {
 
         console.error(
-            "[TB-JOURNAL] VJOURNAL SAVE ERROR",
+            t("logVjournalSaveError"),
             error
         );
 
         showResult(
-            `Fehler: ${error.message}`
+            t("errorGeneric", [error.message])
         );
     }
 }
@@ -1270,7 +1273,7 @@ async function saveJournal() {
 
 /*
  * ------------------------------------------------------------
- * Einstellungen
+ * Settings
  * ------------------------------------------------------------
  */
 
@@ -1287,9 +1290,9 @@ function saveSettings() {
         JSON.stringify(settings)
     );
 
-    showResult("Einstellungen gespeichert.");
+    showResult(t("settingsSaved"));
 
-    log("Einstellungen gespeichert.");
+    log(t("logSettingsSaved"));
 }
 
 
@@ -1301,7 +1304,7 @@ function loadSettings() {
     if (!raw) {
 
         showResult(
-            "Keine gespeicherten Einstellungen gefunden."
+            t("noSavedSettingsFound")
         );
 
         return;
@@ -1322,20 +1325,20 @@ function loadSettings() {
             settings.password || "";
 
         showResult(
-            "Einstellungen geladen."
+            t("settingsLoaded")
         );
 
-        log("Einstellungen geladen.");
+        log(t("logSettingsLoaded"));
 
     } catch (error) {
 
         console.error(
-            "[TB-JOURNAL] SETTINGS ERROR",
+            t("logSettingsError"),
             error
         );
 
         showResult(
-            "Fehler beim Laden der Einstellungen."
+            t("errorLoadingSettings")
         );
     }
 }
@@ -1356,7 +1359,7 @@ async function testConnection() {
     if (!url) {
 
         showResult(
-            "Bitte eine CalDAV-URL eingeben."
+            t("errorEnterCaldavUrl")
         );
 
         return;
@@ -1364,7 +1367,7 @@ async function testConnection() {
 
 
     log(
-        "=== CALDAV VERBINDUNG TESTEN ==="
+        t("logTestCaldavConnection")
     );
 
     log(
@@ -1374,7 +1377,7 @@ async function testConnection() {
 
 
     showResult(
-        "Verbindung wird getestet ..."
+        t("testingConnection")
     );
 
 
@@ -1393,13 +1396,13 @@ async function testConnection() {
             });
 
         console.log(
-            "[TB-JOURNAL] FULL CALDAV RESPONSE:",
+            t("logFullCaldavResponse"),
             result.body
         );
 
 
         log(
-            "CalDAV Ergebnis:",
+            t("logCaldavResult"),
             result
         );
 
@@ -1408,7 +1411,7 @@ async function testConnection() {
             [
                 `HTTP ${result.status} ${result.statusText}`,
                 "",
-                result.body || "(keine Antwort)"
+                result.body || t("noResponseBody")
             ].join("\n")
         );
 
@@ -1416,13 +1419,13 @@ async function testConnection() {
     } catch (error) {
 
         console.error(
-            "[TB-JOURNAL] CALDAV ERROR",
+            t("logCaldavError"),
             error
         );
 
 
         showResult(
-            `Fehler: ${error.message}`
+            t("errorGeneric", [error.message])
         );
     }
 }
@@ -1498,10 +1501,10 @@ $("cancelJournalButton")
 
 
 log(
-    "TB Journal Electron geladen."
+    t("logAppLoaded")
 );
 
-window.setJournalSortOrder = function(order) {
+window.setJournalSortOrder = function (order) {
     if (order !== "asc" && order !== "desc") {
         return;
     }
@@ -1509,8 +1512,7 @@ window.setJournalSortOrder = function(order) {
     journalSortOrder = order;
 
     console.log(
-        "[TB-JOURNAL] Sortierung:",
-        order === "asc" ? "aufsteigend" : "absteigend"
+        t("logSortOrder", [t(order === "asc" ? "logSortAsc" : "logSortDesc")])
     );
 
     loadVJournals();

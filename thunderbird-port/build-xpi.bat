@@ -13,8 +13,10 @@ tar --format zip -c -f "%OUTPUT%" ^
     journal.css ^
     journal.js ^
     journal-ui.js ^
+    i18n.js ^
     src ^
-    experiments
+    experiments ^
+    _locales
 if errorlevel 1 (
     echo Error while creating the add-on.
     exit /b 1

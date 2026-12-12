@@ -1,4 +1,6 @@
-console.log("[TB-JOURNAL] gestartet");
+console.log(
+  browser.i18n.getMessage("backgroundStarted") || "[TB-JOURNAL] started"
+);
 
 
 async function openJournal() {
