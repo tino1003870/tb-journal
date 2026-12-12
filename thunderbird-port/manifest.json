@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "TB Journal",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "VJOURNAL-Verwaltung auf Basis der Thunderbird-Kalender.",
   "applications": {
     "gecko": {
