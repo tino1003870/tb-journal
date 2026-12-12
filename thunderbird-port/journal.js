@@ -1,4 +1,9 @@
-import { executeCalDavRequest } from "./src/js/caldav.js";
+import {
+    executeCalDavRequest,
+    unfoldIcsLines,
+    unescapeIcs,
+    foldIcsLines
+} from "./src/js/caldav.js";
 import {
     getAllJournals,
     saveJournal as saveLocalJournal
@@ -161,7 +166,7 @@ END:VCALENDAR
 
                 password,
 
-                body: ical
+                body: foldIcsLines( ical )
             });
 
         log(
@@ -200,13 +205,7 @@ function showResult(text) {
 
 function parseVJournal(ical) {
 
-    const unescapeIcal = value =>
-        String(value || "")
-            .replace(/\\n/gi, "\n")
-            .replace(/\\,/g, ",")
-            .replace(/\\;/g, ";")
-            .replace(/\\\\/g, "\\");
-
+    ical = unfoldIcsLines( ical ).join("\r\n");
 
     const getValue = name => {
 
@@ -220,7 +219,7 @@ function parseVJournal(ical) {
             ical.match(re);
 
         return match
-            ? unescapeIcal(match[1].trim())
+            ? unescapeIcs(match[1].trim())
             : "";
     };
 
@@ -907,7 +906,7 @@ END:VCALENDAR
 
                     password,
 
-                    body: ical
+                    body: foldIcsLines( ical )
                 });
 
             if (!result.ok) {
@@ -1225,7 +1224,7 @@ async function saveJournal() {
 
                 password,
 
-                body: ical
+                body: foldIcsLines( ical )
             });
 
 
