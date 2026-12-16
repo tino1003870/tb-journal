@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>TB Journal</title>
+  <title data-i18n="appTitle">TB Journal</title>
 
   <link rel="stylesheet" href="journal.css">
 </head>
@@ -15,8 +15,8 @@
 <header class="toolbar">
 
   <div class="title">
-    <strong>TB Journal</strong>
-    <span>CalDAV VJOURNAL</span>
+    <strong data-i18n="appTitle">TB Journal</strong>
+    <span data-i18n="appSubtitle">CalDAV VJOURNAL</span>
   </div>
 
 </header>
@@ -26,27 +26,27 @@
 
   <section class="connection">
 
-    <h2>CalDAV-Verbindung</h2>
+    <h2 data-i18n="connectionHeading">CalDAV Connection</h2>
 
     <label>
-      CalDAV-URL
+      <span data-i18n="caldavUrlLabel">CalDAV URL</span>
       <input
         id="caldavUrl"
         type="url"
-value="https://caldav.web.de/begenda/dav/bofhdd@web.de/calendar"
+        value="https://caldav.web.de/begenda/dav/bofhdd@web.de/calendar"
         placeholder="https://server.example/dav/">
     </label>
 
     <label>
-      Benutzername
+      <span data-i18n="usernameLabel">Username</span>
       <input
         id="caldavUsername"
-	value="bofhdd@web.de"
+        value="bofhdd@web.de"
         type="text">
     </label>
 
     <label>
-      Passwort
+      <span data-i18n="passwordLabel">Password</span>
       <input
         id="caldavPassword"
         type="password">
@@ -55,45 +55,51 @@ value="https://caldav.web.de/begenda/dav/bofhdd@web.de/calendar"
     <div class="connection-actions">
 
       <div class="action-group">
-        <span class="action-group-title">Verbindung</span>
+        <span class="action-group-title" data-i18n="connectionGroupTitle">Connection</span>
 
         <button
           id="testConnectionButton"
-          type="button">
-          Verbindung testen
+          type="button"
+          data-i18n="testConnectionBtn">
+          Test Connection
         </button>
 
         <button
           id="loadVJournalsButton"
-          type="button">
-          Alle Journale laden
+          type="button"
+          data-i18n="loadAllJournalsBtn">
+          Load All Journals
         </button>
 
         <button
           id="syncServerToLocalButton"
-          type="button">
-          Server → Lokal
+          type="button"
+          data-i18n="syncServerToLocalBtn">
+          Server → Local
         </button>
 
         <button
           id="syncLocalToServerButton"
-          type="button">
-          Lokal → Server
+          type="button"
+          data-i18n="syncLocalToServerBtn">
+          Local → Server
         </button>
       </div>
 
       <div class="action-group">
-        <span class="action-group-title">Einstellungen</span>
+        <span class="action-group-title" data-i18n="settingsGroupTitle">Settings</span>
 
         <button
           id="loadSettingsButton"
-          type="button">
+          type="button"
+          data-i18n="loadSettingsBtn">
           Load Settings
         </button>
 
         <button
           id="saveSettingsButton"
-          type="button">
+          type="button"
+          data-i18n="saveSettingsBtn">
           Save Settings
         </button>
       </div>
@@ -111,8 +117,9 @@ value="https://caldav.web.de/begenda/dav/bofhdd@web.de/calendar"
 
     <button
       id="newJournalButton"
-      type="button">
-      Neues Journal
+      type="button"
+      data-i18n="newJournalBtn">
+      New Journal
     </button>
 
   </div>
@@ -120,43 +127,47 @@ value="https://caldav.web.de/begenda/dav/bofhdd@web.de/calendar"
 
   <section class="journal-editor" id="journalEditor" hidden>
 
-    <h2 id="journalEditorHeading">Neues Journal</h2>
+    <h2 id="journalEditorHeading" data-i18n="newJournalHeading">New Journal</h2>
 
     <label>
-      Titel
+      <span data-i18n="journalTitleLabel">Title</span>
       <input
         id="journalTitle"
         type="text"
-        placeholder="Titel des Journals">
+        placeholder="Journal Title"
+        data-i18n-placeholder="journalTitlePlaceholder">
     </label>
 
     <label>
-      Datum
+      <span data-i18n="journalDateLabel">Date</span>
       <input
         id="journalDate"
         type="date">
     </label>
 
     <label>
-      Beschreibung
+      <span data-i18n="journalDescriptionLabel">Description</span>
       <textarea
         id="journalDescription"
         rows="6"
-        placeholder="Beschreibung"></textarea>
+        placeholder="Description"
+        data-i18n-placeholder="journalDescriptionPlaceholder"></textarea>
     </label>
 
     <div class="actions">
 
       <button
         id="saveJournalButton"
-        type="button">
-        Speichern
+        type="button"
+        data-i18n="saveBtn">
+        Save
       </button>
 
       <button
         id="cancelJournalButton"
-        type="button">
-        Abbrechen
+        type="button"
+        data-i18n="cancelBtn">
+        Cancel
       </button>
 
     </div>
@@ -166,13 +177,14 @@ value="https://caldav.web.de/begenda/dav/bofhdd@web.de/calendar"
 
   <section id="journalList">
 
-    <p>Noch keine Journale geladen.</p>
+    <p data-i18n="noJournalsLoaded">No journals loaded yet.</p>
 
   </section>
 
 </main>
 
 
+<script src="i18n.js"></script>
 <script type="module" src="journal.js"></script>
 <script src="journal-ui.js"></script>
 
