@@ -1,8 +1,9 @@
 {
   "manifest_version": 2,
-  "name": "TB Journal",
+  "name": "__MSG_appTitle__",
   "version": "0.1.2",
-  "description": "VJOURNAL-Verwaltung auf Basis der Thunderbird-Kalender.",
+  "description": "__MSG_extensionDescription__",
+  "default_locale": "en",
   "applications": {
     "gecko": {
       "id": "tb-journal@example.local",
@@ -15,8 +16,8 @@
     ]
   },
   "browser_action": {
-    "default_title": "TB Journal öffnen",
-    "default_label": "TB Journal",
+    "default_title": "__MSG_openJournalTitle__",
+    "default_label": "__MSG_appTitle__",
     "allowed_spaces": [],
     "default_windows": [
       "normal"
@@ -43,7 +44,7 @@
       "suggested_key": {
         "default": "Ctrl+Alt+J"
       },
-      "description": "TB Journal öffnen"
+      "description": "__MSG_openJournalTitle__"
     }
   },
   "permissions": [
