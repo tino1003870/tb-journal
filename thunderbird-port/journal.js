@@ -989,7 +989,7 @@ function openJournalEditor(journal = null) {
             journal.description || "";
 
         date.value =
-            journal.date || "";
+            journal.dtstart || "";
 
     } else {
 
